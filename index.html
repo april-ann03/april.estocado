@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>April's Personal Website - Enhanced Clarity</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+
+        /* ================================================= */
+        /* === 1. KEYFRAMES (ANIMATIONS) =================== */
+        /* ================================================= */
+
+        @keyframes headerGlow {
+            0%, 100% { text-shadow: 0 0 10px #fff, 0 0 20px #b87333; }
+            50% { text-shadow: 0 0 5px #fff, 0 0 15px #d4a76c; } 
+        }
+
+        @keyframes shadowFlicker {
+            0%, 100% { box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+            50% { box-shadow: 0 12px 45px rgba(184, 115, 51, 0.4); } 
+        }
+
+        /* ================================================= */
+        /* === 2. GENERAL PAGE STYLE & LAYOUT ============== */
+        /* ================================================= */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            
+            /* CHANGE: High contrast background (using your image but ensuring text is always visible) */
+            background: pink fixed center center / cover; 
+            background-color: #333333; /* Fallback dark color */
+            
+            color: #1a1a1a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* The main content box is now centralized and acts as a single card */
+        .central-container {
+            max-width: 900px;
+            margin: 40px auto 70px auto;
+            flex-grow: 1;
+            padding: 50px;
+
+            /* CHANGE: Frosted Glass Effect for Readability */
+            background: rgba(255, 255, 255, 0.7); /* Lighter background with transparency */
+            backdrop-filter: blur(10px); /* Frosted Glass Effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari support */
+
+            border-radius: 15px;
+            border: 4px solid #16341d; /* Dark Forest Green border */
+            animation: shadowFlicker 8s infinite alternate;
+
+            font-size: 18px;
+            line-height: 1.8;
+            /* CHANGE: Darker text for maximum readability */
+            color: #1a1a1a; 
+            
+            /* High contrast for all inner elements */
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        /* ================================================= */
+        /* === 3. HEADER (Centralized, prominent banner) === */
+        /* ================================================= */
+        header {
+            background: url(images/bannerdark.jpg);
+            background-size: cover;
+            background-position: center;
+            height: 350px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff; /* Changed to white for better contrast on the banner */
+            text-shadow: 0 0 15px rgba(0,0,0,0.9);
+            font-family: 'Merriweather', serif;
+            border-bottom: 8px solid #b87333; 
+        }
+        header h1 {
+            margin: 0;
+            font-size: 72px; 
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            animation: headerGlow 3s infinite alternate;
+        }
+        
+        hr {
+            width: 50%;
+            border: 0;
+            height: 3px;
+            background-image: linear-gradient(to right, transparent, #b87333, transparent);
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        header p { 
+            font-size: 24px;
+            font-weight: 300;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 8px rgba(0,0,0,0.9);
+        }
+
+        /* ================================================= */
+        /* === 4. NAVIGATION BAR (Fixed Position) ========== */
+        /* ================================================= */
+        nav {
+            /* KEEP: Dark Purple/Pink background */
+            background: #651868; 
+            padding: 16px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.7);
+            z-index: 1000;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: #d0f8d2; 
+            margin: 0 30px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 600;
+            transition: 0.4s ease-in-out;
+            position: relative;
+            letter-spacing: 1px;
+            padding: 5px 10px; 
+            border-radius: 5px;
+        }
+
+        nav a:hover, nav a:focus {
+            color: #16341d; 
+            background-color: #d4a76c; /* Copper/Bronze background on hover */
+            text-shadow: none;
+            transform: scale(1.05);
+        }
+        
+        nav a::after {
+            display: none; 
+        }
+
+        /* ================================================= */
+        /* === 5. CONTENT STYLING (MODIFIED) =============== */
+        /* ================================================= */
+
+        /* Title Style */
+        .central-container h2 {
+            font-family: 'Merriweather', serif;
+            color: #6b0956; /* Bronze/Copper Title */
+            font-size: 32px;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 40px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #16341d; /* Dark Forest Green Separator */
+            font-weight: 700;
+        }
+        
+        .central-container p {
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 0 20px;
+            /* CHANGE: Explicit text color for clarity */
+            color: #333;
+        }
+
+        /* === IMAGE BLOCK (New Arrangement) === */
+        .image-content-wrapper {
+            display: flex;
+            align-items: flex-start; 
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .image-box {
+            flex-shrink: 0; 
+            width: 250px; 
+        }
+
+        .image-box img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover; 
+            display: block;
+            margin: 0;
+            
+            border-radius: 10px; 
+            
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            border: 8px double #b87333; 
+            transition: transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+        }
+
+        .image-box img:hover, .image-box img:focus {
+            transform: scale(1.03) rotate(-1deg); 
+            box-shadow: 0 10px 30px rgba(184, 115, 51, 0.8); 
+        }
+
+        .content-text {
+            flex-grow: 1;
+            padding-top: 15px;
+            text-align: left;
+        }
+        .content-text p {
+            text-align: left;
+            margin: 0 0 20px 0;
+            padding: 0;
+            line-height: 1.7;
+            /* CHANGE: Explicit text color for clarity */
+            color: #1a1a1a; 
+        }
+
+        /* ================================================= */
+        /* === 6. FOOTER =================================== */
+        /* ================================================= */
+        footer {
+            text-align: center;
+            padding: 25px;
+            /* KEEP: Dark Green/Purple for footer */
+            background: #651868; 
+            color: #d0f8d2; 
+            font-size: 16px;
+            margin-top: auto;
+            border-top: 5px solid #b87333; 
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ================================================= */
+        /* === 7. RESPONSIVENESS (MOBILE-FRIENDLY) ========= */
+        /* ================================================= */
+        @media (max-width: 900px) {
+            header h1 {
+                font-size: 50px;
+                letter-spacing: 3px;
+            }
+            .central-container {
+                margin: 20px;
+                padding: 30px;
+            }
+            
+            /* Stack image and text vertically on mobile */
+            .image-content-wrapper {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .image-box {
+                width: 100%;
+                text-align: center;
+            }
+            .image-box img {
+                width: 200px;
+                height: 200px;
+                margin: 0 auto;
+            }
+            .content-text p {
+                text-align: center;
+            }
+        }
+        @media (max-width: 550px) {
+            header {
+                height: 250px;
+            }
+            header h1 {
+                font-size: 36px;
+            }
+            header p {
+                font-size: 18px;
+            }
+            nav a {
+                margin: 0 10px;
+                font-size: 16px;
+            }
+            .central-container h2 {
+                font-size: 28px;
+            }
+            .central-container {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>April Ann Estocado</h1>
+        <p>First-Year College Student | Designer & Innovator</p>
+        <hr>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="contact.html">Contact Me</a>
+    </nav>
+    
+    <div class="central-container">
+        
+      <h2 class="marquee-title">
+            <marquee behavior="scroll" direction="left" scrollamount="12">
+                Welcome to my Website!
+            </marquee>
+        </h2>
+
+        <div class="image-content-wrapper">
+            
+            <div class="image-box">
+                <img src="images/aprilpic.jpg" alt="April Ann's Profile Image" tabindex="0">
+            </div>
+
+            <div class="content-text">
+                <p> 
+                    Thank you for visiting my website! Here, I document my experiences and share my passions as a first-year college student. I hope you enjoy exploring the different chapters of my academic journey. 
+                </p>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <footer>
+        &copy; 2025 April Ann C. Estocado | Designed with HTML & CSS
+    </footer>
+
+</body>
+</html>
